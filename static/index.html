@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet adults around the world who share your interests. Your statement stays in your browser.">
+  <title>Common Ground — find friends by shared interests</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="#" id="brand-home" aria-label="Common Ground home">
+      <span class="brand-faces" id="brand-faces" aria-hidden="true"></span>
+      <span>Common&nbsp;Ground</span>
+    </a>
+    <nav class="header-actions" aria-label="Account">
+      <label class="demo-toggle" id="demo-toggle-wrap">
+        <input type="checkbox" id="demo-toggle" checked>
+        <span>Demo people</span>
+      </label>
+      <button type="button" class="button button-ghost" id="header-login">Log in</button>
+      <button type="button" class="button button-ghost" id="header-logout" hidden>Log out</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Step 1: start -->
+    <section id="view-start" class="view">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Friends, found by the things you actually do</p>
+          <h1>Your card statement already knows your hobbies.</h1>
+          <p class="lede">Add a statement and we will spot interests like climbing, ramen or live music.
+            You choose what to share, then meet adults around the world who like the same things.</p>
+          <ul class="privacy-points">
+            <li><strong>Your statement never leaves this browser.</strong> It is not uploaded or stored.</li>
+            <li>Only the interests you pick go on your profile. No shops, dates or amounts. Ever.</li>
+            <li>Purchases hinting at health, religion, politics, alcohol, gambling or adult content are ignored.</li>
+          </ul>
+        </div>
+
+        <div class="bank-card" aria-label="Your statement card">
+          <div class="bank-card-top">
+            <span class="bank-card-chip" aria-hidden="true"></span>
+            <span class="bank-card-name">YOUR STATEMENT</span>
+          </div>
+          <p class="bank-card-number" aria-hidden="true">•••• •••• •••• 2026</p>
+          <p class="bank-card-note">Read here, on your device. Nothing is uploaded.</p>
+          <div class="drop-zone" id="drop-zone">
+            <label class="button button-dark" for="statement-file">Add a statement</label>
+            <input type="file" id="statement-file" accept=".csv,.pdf,.ofx,.qfx,.txt,text/csv,application/pdf" class="visually-hidden">
+            <p>CSV, PDF, OFX or QFX — or drop the file here</p>
+          </div>
+          <div class="bank-card-actions">
+            <button type="button" class="button button-light" id="use-sample">Try a sample statement</button>
+            <button type="button" class="button button-light" id="pick-by-hand">Pick interests by hand</button>
+          </div>
+          <p class="form-error" id="start-error" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <ol class="how-it-works">
+        <li><strong>1. Add</strong><span>A statement, a sample, or your own picks.</span></li>
+        <li><strong>2. Choose</strong><span>Keep only the interests you want to share.</span></li>
+        <li><strong>3. Meet</strong><span>Say hi. Chat opens when you both say hi.</span></li>
+      </ol>
+    </section>
+
+    <!-- Step 2: choose what to share -->
+    <section id="view-choose" class="view" hidden>
+      <button type="button" class="back-link" data-back="start">← Start again</button>
+      <h2>Choose what to share</h2>
+      <p class="lede" id="choose-intro">These interests were found in your statement.
+        The purchase counts are only for you — nobody else ever sees them.</p>
+
+      <div class="choose-grid">
+        <div>
+          <h3>Your interests <span class="hint">(pick at least 3)</span></h3>
+          <div id="found-interests" class="chip-cloud" aria-live="polite"></div>
+          <h3>Add more</h3>
+          <div id="all-interests" class="chip-cloud"></div>
+
+          <form id="profile-form" novalidate>
+            <div class="field">
+              <label for="nickname">Nickname</label>
+              <input id="nickname" name="nickname" type="text" maxlength="30" autocomplete="nickname" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="city">City <span class="hint">(optional)</span></label>
+                <input id="city" name="city" type="text" maxlength="60" autocomplete="address-level2">
+              </div>
+              <div class="field">
+                <label for="region">Region</label>
+                <select id="region" name="region" required></select>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>Languages you speak</legend>
+              <div id="language-options" class="check-cloud"></div>
+            </fieldset>
+            <label class="age-check">
+              <input type="checkbox" id="age-confirmed">
+              <span>I confirm I am 18 or older.</span>
+            </label>
+            <p class="form-error" id="choose-error" role="alert" hidden></p>
+            <button type="submit" class="button button-primary button-big" id="choose-continue">Continue</button>
+          </form>
+        </div>
+
+        <aside class="preview-wrap" aria-label="Profile preview">
+          <h3>What others will see</h3>
+          <div class="profile-card" id="profile-preview"></div>
+          <p class="hint">No email, no shops, no dates, no amounts — just this.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Step 3: account -->
+    <section id="view-account" class="view narrow" hidden>
+      <button type="button" class="back-link" data-back="choose">← Back to your profile</button>
+      <h2 id="account-heading">Create your account</h2>
+      <p class="lede">Your email is only for logging in. It is never shown to anyone.</p>
+      <div class="tabs" role="tablist" aria-label="Account options">
+        <button type="button" role="tab" id="tab-signup" aria-selected="true">Create account</button>
+        <button type="button" role="tab" id="tab-login" aria-selected="false">Log in</button>
+      </div>
+      <form id="account-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="new-password" required>
+          <p class="hint" id="password-hint">At least 10 characters.</p>
+        </div>
+        <p class="form-error" id="account-error" role="alert" hidden></p>
+        <button type="submit" class="button button-primary button-big" id="account-submit">Create account and see matches</button>
+      </form>
+    </section>
+
+    <!-- Step 4-6: matches, chat, settings -->
+    <section id="view-app" class="view" hidden>
+      <div class="app-head">
+        <div>
+          <h2 id="app-greeting">Your matches</h2>
+          <p class="lede">Ranked by shared interests. Rarer interests count for more.</p>
+        </div>
+        <div class="app-head-actions">
+          <button type="button" class="button button-light" id="edit-profile">Edit profile</button>
+          <button type="button" class="button button-light" id="open-settings">Settings</button>
+        </div>
+      </div>
+
+      <div class="app-tabs" role="tablist" aria-label="Matches and chats">
+        <button type="button" role="tab" id="tab-matches" aria-selected="true">Matches</button>
+        <button type="button" role="tab" id="tab-chats" aria-selected="false">
+          Chats <span class="badge" id="unread-badge" hidden>0</span>
+        </button>
+      </div>
+
+      <div id="panel-matches">
+        <form class="filters" id="filters">
+          <div class="field">
+            <label for="filter-region">Region</label>
+            <select id="filter-region"><option value="">Anywhere</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-language">Shared language</label>
+            <select id="filter-language"><option value="">Any language</option></select>
+          </div>
+          <div class="field">
+            <label for="filter-interest">Interest</label>
+            <select id="filter-interest"><option value="">Any interest</option></select>
+          </div>
+        </form>
+        <p class="demo-note" id="demo-note">Demo people are made up and clearly labelled. Some say hi back at once, but none of them reply to messages.</p>
+        <div id="matches" class="matches-grid" aria-live="polite"></div>
+        <p id="matches-empty" class="empty" hidden>No matches with those filters yet. Try widening them, or add more interests to your profile.</p>
+      </div>
+
+      <div id="panel-chats" hidden>
+        <div class="chat-layout">
+          <div>
+            <h3 class="visually-hidden">Your chats</h3>
+            <div id="conversations" class="conversations"></div>
+            <p id="conversations-empty" class="empty" hidden>No chats yet. Chat opens when you and someone else have both said hi.</p>
+          </div>
+          <div class="chat-box" id="chat-box" hidden>
+            <div class="chat-head">
+              <div id="chat-title"></div>
+              <div class="chat-head-actions">
+                <button type="button" class="button button-small button-light" id="chat-report">Report &amp; block</button>
+              </div>
+            </div>
+            <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+            <form id="chat-form" class="chat-form">
+              <label class="visually-hidden" for="chat-input">Write a message</label>
+              <textarea id="chat-input" rows="2" maxlength="1000" placeholder="Write a friendly message…"></textarea>
+              <button type="submit" class="button button-primary">Send</button>
+            </form>
+            <p class="hint" id="chat-demo-note" hidden>This is a demo person, so they will not reply.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-settings" hidden>
+        <h3>Settings</h3>
+        <div class="settings-card">
+          <h4>Log out</h4>
+          <p>You can log back in any time with your email and password.</p>
+          <button type="button" class="button button-light" id="settings-logout">Log out</button>
+        </div>
+        <div class="settings-card danger">
+          <h4>Delete my account</h4>
+          <p>This permanently deletes your profile, matches and messages. It cannot be undone.</p>
+          <form id="delete-form">
+            <div class="field">
+              <label for="delete-password">Enter your password to confirm</label>
+              <input id="delete-password" type="password" autocomplete="current-password">
+            </div>
+            <p class="form-error" id="delete-error" role="alert" hidden></p>
+            <button type="submit" class="button button-danger">Permanently delete my account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="report-dialog" aria-labelledby="report-heading">
+    <form id="report-form" method="dialog">
+      <h3 id="report-heading">Report and block</h3>
+      <p id="report-who"></p>
+      <p class="hint">They will be blocked straight away: you will not see each other or be able to chat.
+        Up to 20 recent messages are saved with the report for review.</p>
+      <div class="field">
+        <label for="report-reason">Reason</label>
+        <select id="report-reason" required>
+          <option value="">Choose a reason</option>
+          <option value="spam">Spam</option>
+          <option value="harassment">Harassment</option>
+          <option value="hate">Hate</option>
+          <option value="sexual-content">Unwanted sexual content</option>
+          <option value="scam">Scam</option>
+          <option value="underage">Might be under 18</option>
+          <option value="impersonation">Impersonation</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="report-details">Anything else? <span class="hint">(optional)</span></label>
+        <textarea id="report-details" rows="3" maxlength="1000"></textarea>
+      </div>
+      <p class="form-error" id="report-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-light" id="report-cancel">Cancel</button>
+        <button type="submit" class="button button-danger">Report and block</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <p>Common Ground is for adults (18+). Be kind, and never share money or personal details with someone you have just met.</p>
+  </footer>
+
+  <script src="/static/parser.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
